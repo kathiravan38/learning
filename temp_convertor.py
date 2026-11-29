@@ -69,4 +69,6 @@ while True:
         case 7:
             print("EXITING.....")
             break
+        case _:
+            print("Invalid Choice")
 
