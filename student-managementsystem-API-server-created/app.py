@@ -79,7 +79,7 @@ def put_student(student_id):
             age = data.get("age")
             email = data.get("email")
 
-            if not name or not department or not age or not email:
+            if not name or not department or age is None or not email:
                 return jsonify({"error":"all element is required in JSON body"}), 400
             
             student["name"]=name
@@ -100,7 +100,7 @@ def put_student(student_id):
 def patch_student(student_id):
     data = request.get_json()
 
-    if not data:
+    if not isinstance(data,dict) or not data:
         return jsonify({"error":"JSON body is required"}), 400
 
     for student in students:
@@ -108,7 +108,7 @@ def patch_student(student_id):
 
             if "name" in data:
                 student["name"] = data["name"]
-            if "depatment" in data:
+            if "department" in data:
                 student["department"] = data["department"]
             if "age" in data:
                 student["age"] =data["age"]
